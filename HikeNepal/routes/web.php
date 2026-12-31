@@ -1,9 +1,9 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TrailController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -39,6 +39,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('/admin/categories', CategoryController::class)
             ->except(['show'])
             ->names('admin.categories');
+
+        Route::resource('/admin/trails', TrailController::class)
+            ->except(['show'])
+            ->names('admin.trails');
 
     });
 
