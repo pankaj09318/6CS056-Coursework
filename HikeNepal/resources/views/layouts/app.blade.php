@@ -1,116 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - HikeNepal</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+    <title>@yield('title', 'HikeNepal') - HikeNepal</title>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7f4;
-            color: #26352b;
-        }
-
-        nav {
-            background: #174d35;
-            color: white;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 15px;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 500px;
-            margin: 50px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-        }
-
-        h1 {
-            color: #174d35;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            margin-bottom: 6px;
-        }
-
-        input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button {
-            margin-top: 20px;
-            padding: 11px 20px;
-            background: #174d35;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .error {
-            color: #b42318;
-            font-size: 14px;
-        }
-
-        .success {
-            color: #18794e;
-        }
-
-        .dashboard {
-            width: 90%;
-            max-width: 900px;
-            margin: 50px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="min-h-screen bg-gray-50 text-gray-800">
 
-    <nav>
-        <strong>HikeNepal</strong>
+    <nav class="bg-green-900 text-white shadow-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
-        <div>
-            @guest
-                <a href="{{ route('login') }}">Login</a>
-                <a href="{{ route('register') }}">Register</a>
-            @else
-                <span>{{ Auth::user()->name }}</span>
+            <a href="/" class="text-2xl font-bold">
+                HikeNepal
+            </a>
 
-                <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                    @csrf
-                    <button type="submit">Logout</button>
-                </form>
-            @endguest
+            <div class="flex items-center gap-5">
+
+                @guest
+                    <a href="{{ route('login') }}" class="hover:text-green-200">
+                        Login
+                    </a>
+
+                    <a href="{{ route('register') }}"
+                       class="rounded-lg bg-white px-4 py-2 font-semibold text-green-900 hover:bg-green-100">
+                        Register
+                    </a>
+                @else
+                    <span>{{ Auth::user()->name }}</span>
+
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+
+                        <button type="submit"
+                                class="rounded-lg bg-green-700 px-4 py-2 hover:bg-green-600">
+                            Logout
+                        </button>
+                    </form>
+                @endguest
+
+            </div>
         </div>
     </nav>
 
-    @yield('content')
+    <main>
+        @yield('content')
+    </main>
 
 </body>
 </html>

@@ -1,26 +1,31 @@
-
 @extends('layouts.app')
 
 @section('title', 'Hiker Dashboard')
 
 @section('content')
 
-<div class="dashboard">
+<div class="mx-auto mt-10 max-w-7xl px-6">
 
-    <h1>Hiker Dashboard</h1>
+    <h1 class="text-3xl font-bold text-green-900">
+        Hiker Dashboard
+    </h1>
 
-    <p>Welcome, {{ Auth::user()->name }}.</p>
+    <p class="mt-2 text-gray-600">
+        Welcome, {{ Auth::user()->name }}.
+    </p>
 
-    <p>Explore Nepal's hiking trails with HikeNepal.</p>
+    <div class="mt-8 rounded-xl bg-white p-8 shadow">
 
-    <h3>Your Activities</h3>
+        <h2 class="text-2xl font-bold text-green-900">
+            Explore Nepal
+        </h2>
 
-    <ul>
-        <li>Explore hiking trails</li>
-        <li>Save favourite trails</li>
-        <li>Submit trail condition reports</li>
-        <li>Write reviews and ratings</li>
-    </ul>
+        <p class="mt-3 text-gray-600">
+            Discover hiking trails, save your favourite destinations,
+            write reviews and share trail condition reports.
+        </p>
+
+    </div>
 
 </div>
 
