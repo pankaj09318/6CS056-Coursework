@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Trail;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PublicTrailController extends Controller
 {
@@ -77,6 +79,23 @@ class PublicTrailController extends Controller
             ->take(3)
             ->get();
 
-        return view('trails.show', compact('trail', 'relatedTrails'));
+        $isFavourite = false;
+
+        if (Auth::check()) {
+            /** @var User $user */
+            $user = Auth::user();
+
+            if ($user->role === 'hiker') {
+                $isFavourite = $user->favourites()
+                    ->where('trail_id', $trail->id)
+                    ->exists();
+            }
+        }
+
+        return view('trails.show', compact(
+            'trail',
+            'relatedTrails',
+            'isFavourite'
+        ));
     }
 }

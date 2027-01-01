@@ -135,8 +135,41 @@
 
                 </div>
 
+                <div class="mt-8 border-t border-stone-200 pt-6">
+
+                    @auth
+                        @if (auth()->user()->role === 'hiker')
+                            <button
+                                id="favourite-button"
+                                type="button"
+                                data-url="{{ route('hiker.favourites.toggle', $trail->id) }}"
+                                data-favourited="{{ $isFavourite ? 'true' : 'false' }}"
+                                class="w-full rounded-lg px-5 py-3 text-center font-semibold text-white {{ $isFavourite ? 'bg-rose-600 hover:bg-rose-700' : 'bg-emerald-700 hover:bg-emerald-800' }}"
+                            >
+                                {{ $isFavourite ? 'Remove from Favourites' : 'Add to Favourites' }}
+                            </button>
+
+                            <p id="favourite-message"
+                               class="mt-3 text-center text-sm text-slate-600"
+                               aria-live="polite">
+                            </p>
+
+                            <a href="{{ route('hiker.favourites.index') }}"
+                               class="mt-4 block text-center font-semibold text-emerald-700 hover:text-emerald-900">
+                                View My Favourite Trails
+                            </a>
+                        @endif
+                    @else
+                        <a href="{{ route('login') }}"
+                           class="block rounded-lg bg-emerald-700 px-5 py-3 text-center font-semibold text-white hover:bg-emerald-800">
+                            Login to Favourite This Trail
+                        </a>
+                    @endauth
+
+                </div>
+
                 <a href="{{ route('trails.index') }}"
-                   class="mt-8 block rounded-lg bg-emerald-700 px-5 py-3 text-center font-semibold text-white hover:bg-emerald-800">
+                   class="mt-6 block rounded-lg border border-stone-300 px-5 py-3 text-center font-semibold hover:bg-stone-100">
                     Explore More Trails
                 </a>
 
@@ -183,7 +216,6 @@
                             View Details →
                         </a>
                     </div>
-
                 </article>
             @endforeach
 
@@ -191,5 +223,65 @@
 
     </section>
 @endif
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const button = document.getElementById('favourite-button');
+
+    if (!button) {
+        return;
+    }
+
+    const message = document.getElementById('favourite-message');
+
+    button.addEventListener('click', async function () {
+
+        const originalText = button.textContent.trim();
+
+        button.disabled = true;
+        button.textContent = 'Please wait...';
+
+        try {
+            const response = await fetch(button.dataset.url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to update favourite.');
+            }
+
+            button.dataset.favourited = data.favourited ? 'true' : 'false';
+
+            if (data.favourited) {
+                button.textContent = 'Remove from Favourites';
+                button.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+                button.classList.add('bg-rose-600', 'hover:bg-rose-700');
+            } else {
+                button.textContent = 'Add to Favourites';
+                button.classList.remove('bg-rose-600', 'hover:bg-rose-700');
+                button.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+            }
+
+            message.textContent = data.message;
+
+        } catch (error) {
+            button.textContent = originalText;
+            message.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+
+    });
+
+});
+</script>
 
 @endsection

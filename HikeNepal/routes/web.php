@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TrailController;
 use App\Http\Controllers\PublicTrailController;
+use App\Http\Controllers\FavouriteController;
 
 // Public website
 Route::get('/', [PublicTrailController::class, 'home'])
@@ -38,6 +39,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    // Admin routes
     Route::middleware('admin')->group(function () {
 
         Route::get('/admin/dashboard', function () {
@@ -54,11 +56,18 @@ Route::middleware('auth')->group(function () {
 
     });
 
+    // Registered hiker routes
     Route::middleware('hiker')->group(function () {
 
         Route::get('/hiker/dashboard', function () {
             return view('hiker.dashboard');
         })->name('hiker.dashboard');
+
+        Route::get('/hiker/favourites', [FavouriteController::class, 'index'])
+            ->name('hiker.favourites.index');
+
+        Route::post('/hiker/favourites/{trailId}', [FavouriteController::class, 'toggle'])
+            ->name('hiker.favourites.toggle');
 
     });
 
