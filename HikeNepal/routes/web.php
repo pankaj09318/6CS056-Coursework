@@ -4,11 +4,19 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TrailController;
+use App\Http\Controllers\PublicTrailController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Public website
+Route::get('/', [PublicTrailController::class, 'home'])
+    ->name('home');
 
+Route::get('/trails', [PublicTrailController::class, 'index'])
+    ->name('trails.index');
+
+Route::get('/trails/{slug}', [PublicTrailController::class, 'show'])
+    ->name('trails.show');
+
+// Authentication
 Route::middleware('guest')->group(function () {
 
     Route::get('/register', [AuthController::class, 'showRegister'])
